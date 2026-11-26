@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibecode Your Own Game</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #14151a; color: #eee;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 48px 16px; box-sizing: border-box;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 6vw, 2.4rem); text-align: center; }
+    p.sub { margin: 0 0 40px; color: #999; text-align: center; }
+    .grid {
+      display: grid; gap: 20px; width: 100%; max-width: 960px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+    .card {
+      display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 14px;
+      background: #1f2129; border: 1px solid #2c2f3a;
+      transition: transform .12s, border-color .12s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #6c8cff; }
+    .card h2 { margin: 0; font-size: 1.25rem; }
+    .card h2 a { color: inherit; text-decoration: none; }
+    .card h2 a::after { content: ""; position: absolute; inset: 0; }
+    .card { position: relative; }
+    .card .team { color: #999; font-size: .9rem; }
+    .card p { margin: 4px 0 0; color: #ccc; font-size: .95rem; }
+    .card .code { position: relative; z-index: 1; margin-top: auto; padding-top: 10px; font-size: .85rem; color: #8af; }
+    footer { margin-top: 48px; color: #777; font-size: .9rem; }
+    footer a { color: #8af; }
+  </style>
+</head>
+<body>
+  <h1>Vibecode Your Own Game</h1>
+  <p class="sub">Kreativakademie 2026 · Klickt auf ein Spiel, um es zu spielen.</p>
+  <div class="grid" id="grid"></div>
+  <footer><a href="https://github.com/mariofuest/krea-vibe">Ablauf, Assets und Infos</a></footer>
+
+  <script src="teams.js"></script>
+  <script>
+    var grid = document.getElementById("grid");
+    (window.TEAMS || []).forEach(function (t) {
+      var card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = '<h2><a></a></h2><span class="team"></span><p></p><a class="code">Code ansehen</a>';
+      var link = card.querySelector("h2 a");
+      link.href = t.pages;
+      link.textContent = t.team;
+      card.querySelector(".code").href = t.repo;
+      grid.appendChild(card);
+      // Titel und Beschreibung pflegt jedes Team selbst in seiner game.json
+      fetch(t.pages + "game.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (g) {
+          if (!g) return;
+          if (g.title && g.title !== t.team) {
+            link.textContent = g.title;
+            card.querySelector(".team").textContent = t.team;
+          }
+          if (g.description) card.querySelector("p").textContent = g.description;
+        })
+        .catch(function () {});
+    });
+  </script>
+</body>
+</html>
