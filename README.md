@@ -31,6 +31,6 @@ Jedes Team bekommt ein eigenes Repository. Wir laden euch ein, sobald die Teams 
 
 ## Grafik, Sound und Musik
 
-Freie Assets mit Lizenzhinweisen findet ihr in [ASSETS.md](ASSETS.md). Vor Ort gibt es alles auch auf USB-Sticks und im Workshop-WLAN.
+Freie Assets mit Lizenzhinweisen findet ihr in [ASSETS.md](ASSETS.md). Vor Ort gibt es die großen Pakete auch auf einem USB-Stick.
 
 Viel Spaß! ✨

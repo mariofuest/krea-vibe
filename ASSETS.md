@@ -2,11 +2,7 @@
 
 Alles hier darf in euren Spielen verwendet werden. Ihr müsst nichts davon vorher herunterladen.
 
-**Vor Ort gibt es alles auch offline**, damit das WLAN nicht in die Knie geht:
-- **USB-Sticks** bei uns
-- **im Workshop-WLAN**: Die Adresse sagen wir vor Ort an. Dort gibt es eine Übersichtsseite zum Herunterladen.
-
-Bitte ladet nur, was ihr wirklich braucht.
+**Vor Ort gibt es die großen Pakete auch auf einem USB-Stick**, damit das WLAN nicht in die Knie geht. Fragt einfach danach.
 
 ## Lizenzen in einem Satz
 
