@@ -2,6 +2,31 @@
 // kommen aus der game.json des jeweiligen Team-Repos.
 window.TEAMS = [
   {
+    "team": "Team Merkur",
+    "repo": "https://github.com/mariofuest/krea-vibe-merkur",
+    "pages": "https://mariofuest.github.io/krea-vibe-merkur/"
+  },
+  {
+    "team": "Team Venus",
+    "repo": "https://github.com/mariofuest/krea-vibe-venus",
+    "pages": "https://mariofuest.github.io/krea-vibe-venus/"
+  },
+  {
+    "team": "Team Mars",
+    "repo": "https://github.com/mariofuest/krea-vibe-mars",
+    "pages": "https://mariofuest.github.io/krea-vibe-mars/"
+  },
+  {
+    "team": "Team Jupiter",
+    "repo": "https://github.com/mariofuest/krea-vibe-jupiter",
+    "pages": "https://mariofuest.github.io/krea-vibe-jupiter/"
+  },
+  {
+    "team": "Team Saturn",
+    "repo": "https://github.com/mariofuest/krea-vibe-saturn",
+    "pages": "https://mariofuest.github.io/krea-vibe-saturn/"
+  },
+  {
     "team": "Team Pluto",
     "repo": "https://github.com/mariofuest/krea-vibe-pluto",
     "pages": "https://mariofuest.github.io/krea-vibe-pluto/"
