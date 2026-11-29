@@ -32,6 +32,11 @@ window.TEAMS = [
     "pages": "https://mariofuest.github.io/krea-vibe-uranus/"
   },
   {
+    "team": "Team Neptun",
+    "repo": "https://github.com/mariofuest/krea-vibe-neptun",
+    "pages": "https://mariofuest.github.io/krea-vibe-neptun/"
+  },
+  {
     "team": "Team Pluto",
     "repo": "https://github.com/mariofuest/krea-vibe-pluto",
     "pages": "https://mariofuest.github.io/krea-vibe-pluto/"
