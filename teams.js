@@ -40,5 +40,10 @@ window.TEAMS = [
     "team": "Team Pluto",
     "repo": "https://github.com/mariofuest/krea-vibe-pluto",
     "pages": "https://mariofuest.github.io/krea-vibe-pluto/"
+  },
+  {
+    "team": "Team Ceres",
+    "repo": "https://github.com/mariofuest/krea-vibe-ceres",
+    "pages": "https://mariofuest.github.io/krea-vibe-ceres/"
   }
 ];
