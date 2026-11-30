@@ -19,6 +19,8 @@ Jedes Team bekommt ein eigenes Repository. Wir laden euch ein, sobald die Teams 
 | Team Neptun | [krea-vibe-neptun](https://github.com/mariofuest/krea-vibe-neptun) | [spielen](https://mariofuest.github.io/krea-vibe-neptun/) |
 | Team Pluto | [krea-vibe-pluto](https://github.com/mariofuest/krea-vibe-pluto) | [spielen](https://mariofuest.github.io/krea-vibe-pluto/) |
 | Team Ceres | [krea-vibe-ceres](https://github.com/mariofuest/krea-vibe-ceres) | [spielen](https://mariofuest.github.io/krea-vibe-ceres/) |
+| Team Eris | [krea-vibe-eris](https://github.com/mariofuest/krea-vibe-eris) | [spielen](https://mariofuest.github.io/krea-vibe-eris/) |
+| Team Haumea | [krea-vibe-haumea](https://github.com/mariofuest/krea-vibe-haumea) | [spielen](https://mariofuest.github.io/krea-vibe-haumea/) |
 
 ## Ablauf
 
