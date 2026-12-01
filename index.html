@@ -32,6 +32,11 @@
     .card .team { color: #999; font-size: .9rem; }
     .card p { margin: 4px 0 0; color: #ccc; font-size: .95rem; }
     .card .code { position: relative; z-index: 1; margin-top: auto; padding-top: 10px; font-size: .85rem; color: #8af; }
+    /* Optional picture and video from the team's game.json (poster, preview). The video plays on hover. */
+    .card .media { position: relative; margin: -8px -8px 10px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #111; }
+    .card .media img, .card .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card .media video { opacity: 0; transition: opacity .2s; }
+    .card .media video.on { opacity: 1; }
     footer { margin-top: 48px; color: #777; font-size: .9rem; }
     footer a { color: #8af; }
   </style>
@@ -45,6 +50,27 @@
   <script src="teams.js"></script>
   <script>
     var grid = document.getElementById("grid");
+    // Picture on top of the card, video plays while the mouse is over the card
+    function addMedia(card, g, base) {
+      var box = document.createElement("div");
+      box.className = "media";
+      if (g.poster) {
+        var img = document.createElement("img");
+        img.src = new URL(g.poster, base).href; img.alt = ""; img.loading = "lazy";
+        box.appendChild(img);
+      }
+      if (g.preview) {
+        var video = document.createElement("video");
+        video.muted = true; video.loop = true; video.playsInline = true; video.preload = "none";
+        video.src = new URL(g.preview, base).href;
+        box.appendChild(video);
+        card.addEventListener("mouseenter", function () {
+          video.play().then(function () { video.classList.add("on"); }).catch(function () {});
+        });
+        card.addEventListener("mouseleave", function () { video.pause(); video.currentTime = 0; video.classList.remove("on"); });
+      }
+      card.insertBefore(box, card.firstChild);
+    }
     (window.TEAMS || []).forEach(function (t) {
       var card = document.createElement("div");
       card.className = "card";
@@ -63,7 +89,13 @@
             link.textContent = g.title;
             card.querySelector(".team").textContent = t.team;
           }
-          if (g.description) card.querySelector("p").textContent = g.description;
+          // Short teaser line if there is one, else the description
+          var text = g.teaser || g.description;
+          if (text) card.querySelector("p").textContent = text;
+          if (g.teaser && g.description) card.title = g.description;
+          // Own address for playing (e.g. a server with high scores)
+          if (g.play) link.href = g.play;
+          if (g.poster || g.preview) addMedia(card, g, t.pages);
         })
         .catch(function () {});
     });
