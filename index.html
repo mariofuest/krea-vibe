@@ -16,8 +16,8 @@
     h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 6vw, 2.4rem); text-align: center; }
     p.sub { margin: 0 0 40px; color: #999; text-align: center; }
     .grid {
-      display: grid; gap: 20px; width: 100%; max-width: 960px;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      display: grid; gap: 28px; width: 100%; max-width: 1200px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
     }
     .card {
       display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 14px;
@@ -25,12 +25,12 @@
       transition: transform .12s, border-color .12s;
     }
     .card:hover { transform: translateY(-3px); border-color: #6c8cff; }
-    .card h2 { margin: 0; font-size: 1.25rem; }
+    .card[hidden] { display: none; }
+    .card h2 { margin: 0; font-size: 1.5rem; }
     .card h2 a { color: inherit; text-decoration: none; }
     .card h2 a::after { content: ""; position: absolute; inset: 0; }
     .card { position: relative; }
-    .card .team { color: #999; font-size: .9rem; }
-    .card p { margin: 4px 0 0; color: #ccc; font-size: .95rem; }
+    .card p { margin: 4px 0 0; color: #ccc; font-size: 1.05rem; line-height: 1.45; }
     .card .code { position: relative; z-index: 1; margin-top: auto; padding-top: 10px; font-size: .85rem; color: #8af; }
     /* Optional picture and video from the team's game.json (poster, preview). The video plays on hover. */
     .card .media { position: relative; margin: -8px -8px 10px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #111; }
@@ -74,7 +74,8 @@
     (window.TEAMS || []).forEach(function (t) {
       var card = document.createElement("div");
       card.className = "card";
-      card.innerHTML = '<h2><a></a></h2><span class="team"></span><p></p><a class="code">Code ansehen</a>';
+      card.innerHTML = '<h2><a></a></h2><p></p><a class="code">Code ansehen</a>';
+      card.hidden = true; // shown once its game.json says there is a game
       var link = card.querySelector("h2 a");
       link.href = t.pages;
       link.textContent = t.team;
@@ -84,11 +85,10 @@
       fetch(t.pages + "game.json", { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (g) {
-          if (!g) return;
-          if (g.title && g.title !== t.team) {
-            link.textContent = g.title;
-            card.querySelector(".team").textContent = t.team;
-          }
+          // Only real games: no game.json yet, or still the placeholder text from the template → leave it out
+          var placeholder = !g || (!g.teaser && (!g.description || /^Hier entsteht ein Spiel/.test(g.description)));
+          if (placeholder) { card.remove(); return; }
+          if (g.title) link.textContent = g.title;
           // Short teaser line if there is one, else the description
           var text = g.teaser || g.description;
           if (text) card.querySelector("p").textContent = text;
@@ -96,8 +96,9 @@
           // Own address for playing (e.g. a server with high scores)
           if (g.play) link.href = g.play;
           if (g.poster || g.preview) addMedia(card, g, t.pages);
+          card.hidden = false;
         })
-        .catch(function () {});
+        .catch(function () { card.remove(); });
     });
   </script>
 </body>
