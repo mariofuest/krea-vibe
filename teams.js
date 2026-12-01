@@ -27,11 +27,6 @@ window.TEAMS = [
     "pages": "https://mariofuest.github.io/krea-vibe-mars/"
   },
   {
-    "team": "Team Jupiter",
-    "repo": "https://github.com/mariofuest/krea-vibe-jupiter",
-    "pages": "https://mariofuest.github.io/krea-vibe-jupiter/"
-  },
-  {
     "team": "Team Saturn",
     "repo": "https://github.com/mariofuest/krea-vibe-saturn",
     "pages": "https://mariofuest.github.io/krea-vibe-saturn/"
