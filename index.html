@@ -92,7 +92,6 @@
           // Short teaser line if there is one, else the description
           var text = g.teaser || g.description;
           if (text) card.querySelector("p").textContent = text;
-          if (g.teaser && g.description) card.title = g.description;
           // Own address for playing (e.g. a server with high scores)
           if (g.play) link.href = g.play;
           if (g.poster || g.preview) addMedia(card, g, t.pages);
