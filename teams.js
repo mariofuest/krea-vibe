@@ -12,6 +12,16 @@ window.TEAMS = [
     "pages": "https://mariofuest.github.io/krea-vibe-venus/"
   },
   {
+    "team": "Team Venus 2",
+    "repo": "https://github.com/mariofuest/krea-vibe-venus2",
+    "pages": "https://mariofuest.github.io/krea-vibe-venus2/"
+  },
+  {
+    "team": "Team Venus 3",
+    "repo": "https://github.com/mariofuest/krea-vibe-venus3",
+    "pages": "https://mariofuest.github.io/krea-vibe-venus3/"
+  },
+  {
     "team": "Team Mars",
     "repo": "https://github.com/mariofuest/krea-vibe-mars",
     "pages": "https://mariofuest.github.io/krea-vibe-mars/"
