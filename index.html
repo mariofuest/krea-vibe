@@ -25,14 +25,13 @@
       transition: transform .12s, border-color .12s;
     }
     .card:hover { transform: translateY(-3px); border-color: #6c8cff; }
-    .card[hidden] { display: none; }
     .card h2 { margin: 0; font-size: 1.5rem; }
     .card h2 a { color: inherit; text-decoration: none; }
     .card h2 a::after { content: ""; position: absolute; inset: 0; }
     .card { position: relative; }
     .card p { margin: 4px 0 0; color: #ccc; font-size: 1.05rem; line-height: 1.45; }
     .card .code { position: relative; z-index: 1; margin-top: auto; padding-top: 10px; font-size: .85rem; color: #8af; }
-    /* Optional picture and video from the team's game.json (poster, preview). The video plays on hover. */
+    /* The poster stays visible until the hover preview starts playing. */
     .card .media { position: relative; margin: -8px -8px 10px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #111; }
     .card .media img, .card .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .card .media video { opacity: 0; transition: opacity .2s; }
@@ -71,33 +70,60 @@
       }
       card.insertBefore(box, card.firstChild);
     }
-    (window.TEAMS || []).forEach(function (t) {
+    function gameCard(game, mediaBase, repo) {
       var card = document.createElement("div");
       card.className = "card";
-      card.innerHTML = '<h2><a></a></h2><p></p><a class="code">Code ansehen</a>';
-      card.hidden = true; // shown once its game.json says there is a game
+      card.innerHTML = '<h2><a></a></h2><p></p>';
       var link = card.querySelector("h2 a");
-      link.href = t.pages;
-      link.textContent = t.team;
-      card.querySelector(".code").href = t.repo;
-      grid.appendChild(card);
+      link.href = game.play;
+      link.textContent = game.title;
+      card.querySelector("p").textContent = game.teaser || game.description;
+      if (repo) {
+        var code = document.createElement("a");
+        code.className = "code";
+        code.href = repo;
+        code.textContent = "Code ansehen";
+        card.appendChild(code);
+      }
+      if (game.poster || game.preview) addMedia(card, game, mediaBase);
+      return card;
+    }
+
+    (window.TEAMS || []).forEach(function (t) {
+      // Reserve the team's place while its game.json loads.
+      var slot = document.createComment(t.team);
+      grid.appendChild(slot);
       // Titel und Beschreibung pflegt jedes Team selbst in seiner game.json
       fetch(t.pages + "game.json", { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (g) {
           // Only real games: no game.json yet, or still the placeholder text from the template → leave it out
           var placeholder = !g || (!g.teaser && (!g.description || /^Hier entsteht ein Spiel/.test(g.description)));
-          if (placeholder) { card.remove(); return; }
-          if (g.title) link.textContent = g.title;
-          // Short teaser line if there is one, else the description
-          var text = g.teaser || g.description;
-          if (text) card.querySelector("p").textContent = text;
-          // Own address for playing (e.g. a server with high scores)
-          if (g.play) link.href = g.play;
-          if (g.poster || g.preview) addMedia(card, g, t.pages);
-          card.hidden = false;
+          if (placeholder) { slot.remove(); return; }
+          g.title = g.title || t.team;
+          g.play = g.play || t.pages;
+          slot.replaceWith(gameCard(g, t.pages, t.repo));
         })
-        .catch(function () { card.remove(); });
+        .catch(function () { slot.remove(); });
+    });
+
+    [
+      {
+        title: "Undertow",
+        teaser: "Disc Golf, aber unter Wasser. Und mit cooler Grafik.",
+        play: "https://undertow.mckirk.dev/",
+        poster: "media/undertow.webp",
+        preview: "media/undertow.mp4"
+      },
+      {
+        title: "Spong",
+        teaser: "Pong, aber mit Spin. Spiele gegen den Computer, oder zu zweit per Einladungslink.",
+        play: "https://spong.mckirk.dev/",
+        poster: "media/spong.webp",
+        preview: "media/spong.mp4"
+      }
+    ].forEach(function (game) {
+      grid.appendChild(gameCard(game, document.baseURI));
     });
   </script>
 </body>
